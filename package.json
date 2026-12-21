@@ -1,0 +1,52 @@
+{
+  "name": "@llms-txt-wg/validator",
+  "version": "0.1.0",
+  "description": "Zero-dependency validator for llms.txt files based on the llms-txt-wg specification",
+  "license": "CC0-1.0",
+  "type": "module",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    }
+  },
+  "bin": {
+    "llms-txt-validator": "./dist/cli.js"
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "build": "tsc",
+    "check": "tsc --noEmit",
+    "test": "node --test dist/validator.test.js",
+    "prepublishOnly": "npm run build"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "keywords": [
+    "llms.txt",
+    "llm",
+    "validator",
+    "lint",
+    "specification",
+    "markdown"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/llms-txt-wg/validator.git"
+  },
+  "homepage": "https://github.com/llms-txt-wg/validator#readme",
+  "bugs": {
+    "url": "https://github.com/llms-txt-wg/validator/issues"
+  },
+  "devDependencies": {
+    "@types/node": "^22.0.0",
+    "typescript": "^5.7.0"
+  }
+}
