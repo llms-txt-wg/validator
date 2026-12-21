@@ -1,0 +1,45 @@
+# @llms-txt-wg/validator
+
+Zero-dependency TypeScript validator for `llms.txt` files, aligned with the [llms-txt-wg specification](https://github.com/llms-txt-wg/spec) (Working Draft 1.0).
+
+## CLI Usage
+
+```sh
+npx @llms-txt-wg/validator ./llms.txt
+npx @llms-txt-wg/validator https://example.com/llms.txt
+```
+
+Options:
+
+- `--json`: Output structured JSON diagnostics
+- `--strict`: Exit with code `1` when warnings are present
+- `--level <core|recommended|extended>`: Enforce a minimum conformance level
+
+## Programmatic Usage
+
+```ts
+import { validateLlmsTxt, validateUrl } from "@llms-txt-wg/validator";
+
+const local = validateLlmsTxt("# My Project\n\n> Summary.\n");
+const remote = await validateUrl("https://example.com/llms.txt");
+
+console.log(local.level, remote.diagnostics);
+```
+
+## Conformance Levels
+
+- `core`: Non-empty UTF-8 Markdown, not HTML, single H1 title, HTTP 200 when fetched
+- `recommended`: Core plus blockquote summary, H2 sections, entry descriptions, and Markdown/plain-text media type
+- `extended`: Recommended plus `Base URL:`, `Last-Updated:`, or RFC 8288 link relation headers
+
+## Development
+
+```sh
+npm install
+npm run build
+npm test
+```
+
+## License
+
+Dedicated to the public domain under [CC0 1.0 Universal](LICENSE).
