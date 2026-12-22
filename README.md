@@ -26,6 +26,22 @@ Options:
 
 Inputs: `target` (default `llms.txt`), `level` (`core` | `recommended` | `extended`), `strict` (`false`), `json` (`false`).
 
+## Badges
+
+After validating your site (manually or via the GitHub Action above), add a badge to your README:
+
+```markdown
+[![llms.txt: extended](https://img.shields.io/badge/llms.txt-extended-14532d?style=flat)](https://llms-txt-wg.github.io/)
+[![llms.txt: recommended](https://img.shields.io/badge/llms.txt-recommended-1d4ed8?style=flat)](https://llms-txt-wg.github.io/)
+[![llms.txt: core](https://img.shields.io/badge/llms.txt-core-4b5d76?style=flat)](https://llms-txt-wg.github.io/)
+```
+
+Or show the live GitHub Actions workflow status (replace `<owner>` and `<repo>`):
+
+```markdown
+[![Validate llms.txt](https://github.com/<owner>/<repo>/actions/workflows/validate-llms.yml/badge.svg)](https://github.com/<owner>/<repo>/actions/workflows/validate-llms.yml)
+```
+
 ## Programmatic Usage
 
 ```ts
