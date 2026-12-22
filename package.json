@@ -1,6 +1,6 @@
 {
   "name": "@llms-txt-wg/validator",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Zero-dependency validator for llms.txt files based on the llms-txt-wg specification",
   "license": "CC0-1.0",
   "type": "module",
@@ -13,7 +13,7 @@
     }
   },
   "bin": {
-    "llms-txt-validator": "./dist/cli.js"
+    "llms-txt-validator": "dist/cli.js"
   },
   "files": [
     "dist",
@@ -21,7 +21,7 @@
     "LICENSE"
   ],
   "scripts": {
-    "build": "tsc",
+    "build": "tsc && chmod +x dist/cli.js",
     "check": "tsc --noEmit",
     "test": "node --test dist/validator.test.js",
     "prepublishOnly": "npm run build"
