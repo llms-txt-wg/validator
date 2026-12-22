@@ -15,6 +15,17 @@ Options:
 - `--strict`: Exit with code `1` when warnings are present
 - `--level <core|recommended|extended>`: Enforce a minimum conformance level
 
+## GitHub Action
+
+```yaml
+- uses: llms-txt-wg/validator@main
+  with:
+    target: llms.txt
+    level: recommended
+```
+
+Inputs: `target` (default `llms.txt`), `level` (`core` | `recommended` | `extended`), `strict` (`false`), `json` (`false`).
+
 ## Programmatic Usage
 
 ```ts
