@@ -1,0 +1,41 @@
+name: "llms.txt Validator"
+description: "Validate local llms.txt files or live URLs against the llms-txt-wg specification"
+author: "llms.txt Working Group"
+
+inputs:
+  target:
+    description: "Path to a local llms.txt file or an absolute http(s) URL"
+    required: false
+    default: "llms.txt"
+  level:
+    description: "Minimum required conformance level (core, recommended, or extended)"
+    required: false
+    default: "core"
+  strict:
+    description: "Fail when warnings are present (true or false)"
+    required: false
+    default: "false"
+  json:
+    description: "Output diagnostics as JSON (true or false)"
+    required: false
+    default: "false"
+
+runs:
+  using: "composite"
+  steps:
+    - name: Run @llms-txt-wg/validator
+      shell: bash
+      env:
+        INPUT_TARGET: ${{ inputs.target }}
+        INPUT_LEVEL: ${{ inputs.level }}
+        INPUT_STRICT: ${{ inputs.strict }}
+        INPUT_JSON: ${{ inputs.json }}
+      run: |
+        args=("$INPUT_TARGET" "--level" "$INPUT_LEVEL")
+        if [ "$INPUT_STRICT" = "true" ]; then
+          args+=("--strict")
+        fi
+        if [ "$INPUT_JSON" = "true" ]; then
+          args+=("--json")
+        fi
+        npx --yes @llms-txt-wg/validator@0.1.1 "${args[@]}"
